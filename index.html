@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kanishka ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Segoe UI", sans-serif;
+background:linear-gradient(135deg,#ffd1e6,#ffeaf4);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+max-width:420px;
+}
+
+h1{
+color:#ff3e7f;
+font-size:28px;
+}
+
+button{
+margin:8px;
+padding:12px 20px;
+border:none;
+border-radius:25px;
+background:#ff6fa3;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff3e7f;
+transform:scale(1.05);
+}
+
+#msg{
+margin-top:20px;
+font-size:18px;
+color:#555;
+min-height:60px;
+}
+
+.heart{
+position:absolute;
+color:#ff6fa3;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+}
+100%{
+transform:translateY(-10vh) scale(1.2);
+}
+}
+
+.typing{
+border-right:3px solid #ff3e7f;
+white-space:nowrap;
+overflow:hidden;
+animation:typing 3s steps(30,end), blink .7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="typing">Good Morning Kanishka ❤️</h1>
+
+<p>
+I know today might be a little uncomfortable,  
+so I made this small website just to cheer you up.
+</p>
+
+<button onclick="show(1)">💌 Message</button>
+<button onclick="show(2)">🤗 Virtual Hug</button>
+<button onclick="show(3)">🍫 Chocolate Button</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+function show(x){
+
+let text="";
+
+if(x==1){
+text="Just a reminder: even on tough days you're still the most beautiful and amazing person to me ❤️";
+}
+
+if(x==2){
+text="Imagine me giving you the warmest hug right now. Rest well today 🤗";
+}
+
+if(x==3){
+text="Doctor's order: chocolate, comfy blanket, and unlimited love 🍫";
+}
+
+document.getElementById("msg").innerText=text;
+
+}
+
+// floating hearts
+setInterval(()=>{
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
